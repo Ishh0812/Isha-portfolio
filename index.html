@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isha Kanojiya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site for an aspiring AI engineer, confident and technical
+   IDEA a vector space: her work lives as points, and the visitor's cursor is the query doing a similarity search
+   PICTURE full-bleed live embedding field; nearest neighbours light up and link to the cursor
+   COLOUR navy #0b1433 ground, blue #3b4fd8, teal #4fc1c6, yellow #f7e463 accent, red #e8452c for the one hot point
+   TYPE Red Hat Display 800 + Red Hat Text
+   LAYOUT laptop: name lower-left over the field, nav on top; phone: name, field, then buttons */
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#101b42;--card:#14204d;--line:#263369;--ink:#eef1ff;--mute:#a9b2d9;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 0}
+.rv{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv:not(.in){opacity:0;transform:translateY(28px)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px);transition:background .3s,box-shadow .3s}
+nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.logo{font:900 20px "Red Hat Display",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 30%,transparent);animation:ping 2.4s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 9px transparent}}
+.links{display:flex;flex-wrap:wrap;gap:4px}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;padding:10px 12px;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:600px){.links a:not(.cta){display:none}}
+.links .res{color:var(--ink);border:1.5px solid var(--teal)}
+.links .res:hover{background:var(--teal);color:var(--bg)}
+@media(max-width:600px){.links a.res{display:inline-block}}
+.links .cta{color:var(--bg);background:var(--yel);font-weight:600}
+.links .cta:hover{background:#fff;color:var(--bg)}
+</style>
+<nav id="nav">
+  <a class="logo" href="#top"><i></i>Isha</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#work">Experience</a><a href="#achievements">Achievements</a><a href="#projects">Projects</a><a class="res" href="Isha_Kanojiya_Resume.pdf" download target="_blank" rel="noopener">Resume ↓</a><a class="cta" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;padding:120px max(5vw,16px) clamp(40px,6vw,80px);overflow:hidden;background:radial-gradient(120% 80% at 80% 20%,#16246a 0%,var(--bg) 60%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;width:100%;pointer-events:none}
+.hero .txt{max-width:760px;pointer-events:auto}
+.hi{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(52px,9.5vw,128px);font-weight:900;letter-spacing:-.04em;line-height:.95}
+.hero h1 span{display:block;color:var(--teal)}
+.role{font:500 clamp(18px,2.2vw,24px) "Red Hat Display",sans-serif;margin:22px 0 0;min-height:1.6em}
+.role b{color:var(--yel);font-weight:700}
+.role .cur{display:inline-block;width:2px;height:1em;background:var(--yel);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--teal)}
+.btn.main{background:var(--yel);color:var(--bg);border-color:var(--yel)}
+.hint{position:absolute;right:max(5vw,16px);bottom:clamp(40px,6vw,80px);color:var(--mute);font:500 14px "Red Hat Mono",monospace;text-align:right;max-width:240px}
+.hint b{color:var(--red)}
+@media(max-width:800px){.hint{display:none}}
+</style>
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="txt">
+      <div class="hi">Computer Engineering · Mumbai, India</div>
+      <h1>Isha <span>Kanojiya</span></h1>
+      <p class="role">I build <b id="typed">LLM-powered applications</b><span class="cur"></span></p>
+      <div class="btns">
+        <a class="btn main" href="#projects">See my projects</a>
+        <a class="btn" href="Isha_Kanojiya_Resume.pdf" download target="_blank" rel="noopener">Download resume ↓</a>
+        <a class="btn" href="https://ai-resume-analyzer-frontend-six-cyan.vercel.app/">Try my AI Resume Analyzer ↗</a>
+        <a class="btn" href="https://github.com/Ishh0812">GitHub ↗</a>
+        <a class="btn" href="mailto:ishakk1208@gmail.com">Email me</a>
+      </div>
+    </div>
+  </div>
+  <p class="hint">Move your cursor: it's a <b>query vector</b>, and the lines are its nearest neighbours.</p>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:28px}
+.fact{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.fact b{display:block;font:800 22px "Red Hat Display",sans-serif;white-space:nowrap}
+.fact span{color:var(--mute);font-size:14px}
+.skills{display:grid;gap:14px}
+.sk{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.sk h3{font-size:17px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sk h3 i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);font-size:14px;font-weight:500;transition:transform .2s,background .2s}
+.chip:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 32%,transparent)}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="rv">
+      <h2>From documents to answers, end to end.</h2>
+      <p class="lede">I'm a Computer Engineering student focused on AI and machine learning. I like building the whole path of an AI application: pulling text out of messy documents, chunking and embedding it, storing it in a vector database, retrieving what matters and handing it to an LLM that gives a useful answer.</p>
+      <p class="lede">Right now I'm heading towards AI Engineering and Generative AI, with a strong base in Python, SQL, machine learning and software development.</p>
+      <div class="facts">
+        <div class="fact"><b>2 internships</b><span>AI agents and data analytics</span></div>
+        <div class="fact"><b>Top 3</b><span>Oscillation, AI agents industrial project</span></div>
+        <div class="fact"><b>Top 30</b><span>TCS National Hackathon finalist</span></div>
+        <div class="fact"><b>B.E. 2023 –</b><span>Vidyavardhini's College of Engineering and Technology</span></div>
+      </div>
+    </div>
+    <div class="skills rv" id="skills"></div>
+  </div>
+</section>
+
+<style>
+.tl{position:relative;margin-top:40px;display:grid;gap:22px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--teal),var(--blue))}
+.job{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px}
+.job::before{content:"";position:absolute;left:-31px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.job h3{font-size:clamp(20px,2.4vw,26px);font-weight:800}
+.job .co{color:var(--teal);font-weight:600}
+.job .when{color:var(--mute);font-weight:500;white-space:nowrap;text-align:right}
+.job ul{grid-column:1/-1;margin:12px 0 0;padding-left:20px;color:var(--mute)}
+.job li{margin:6px 0}
+.job li::marker{color:var(--yel)}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font:500 13px "Red Hat Mono",monospace;padding:4px 10px;border-radius:8px;background:var(--card);color:var(--ink)}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}.job .when{text-align:left}}
+</style>
+<section class="band" id="work" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="rv">Where I've worked</h2>
+    <div class="tl" id="jobs"></div>
+  </div>
+</section>
+
+<style>
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:36px}
+.win{position:relative;overflow:hidden;border-radius:24px;padding:clamp(22px,3vw,32px);background:var(--bg2);border:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.rank{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--c);color:var(--bg);font:900 30px/1 "Red Hat Display",sans-serif;position:relative}
+.rank small{display:block;font:600 11px "Red Hat Text",sans-serif;margin-top:2px}
+.rank::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px dashed var(--c);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.win h3{font-size:clamp(20px,2.2vw,24px);font-weight:800}
+.win .ev{color:var(--c);font-weight:600;margin-top:4px}
+.win p{color:var(--mute);margin:10px 0 0}
+@media(max-width:420px){.win{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="achievements">
+  <div class="wrap">
+    <h2 class="rv">Achievements</h2>
+    <div class="wins">
+      <article class="win rv" style="--c:var(--yel)">
+        <div class="rank">#3<small>place</small></div>
+        <div>
+          <h3>Top 3 – Oscillation</h3>
+          <div class="ev">College project competition · Vidyavardhini's College of Engineering and Technology</div>
+          <p>Placed in the top 3 with an industrial project: an insurance marketing system powered by AI agents.</p>
+          <div class="tags" style="margin-top:12px"><span class="tag">AI agents</span><span class="tag">Industrial project</span><span class="tag">Insurance marketing</span></div>
+        </div>
+      </article>
+      <article class="win rv" style="--c:var(--teal)">
+        <div class="rank">30<small>finalist</small></div>
+        <div>
+          <h3>Top 30 Finalist – TCS National Hackathon</h3>
+          <div class="ev">Powered by Thakur Engineering College</div>
+          <p>Made it to the national finals of the TCS hackathon.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.pipe{margin-top:36px;background:linear-gradient(135deg,#152463,#0d1a4a);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}}
+.badge{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.pipe h3{font-size:clamp(28px,3.6vw,42px);font-weight:900}
+.pipe p{color:var(--mute);margin:14px 0 0}
+.steps{position:relative;display:grid;gap:10px;counter-reset:s}
+.step{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:color-mix(in srgb,var(--bg) 60%,transparent);border:1px solid var(--line);border-radius:14px;padding:10px 14px;transition:border-color .3s,background .3s,transform .3s}
+.step .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card);font:800 15px "Red Hat Display",sans-serif;color:var(--teal);transition:background .3s,color .3s}
+.step b{display:block;font-weight:600}
+.step small{color:var(--mute);font-size:14px}
+.step.on{border-color:var(--yel);background:color-mix(in srgb,var(--yel) 9%,var(--bg));transform:translateX(6px)}
+.step.on .ic{background:var(--yel);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:18px}
+.proj{position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .25s ease,border-color .25s;transform-style:preserve-3d}
+.proj:hover{border-color:var(--c)}
+.proj::after{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--c) 22%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.proj:hover::after{opacity:1}
+.art{height:150px;border-radius:16px;background:color-mix(in srgb,var(--c) 14%,var(--bg));overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+.proj h3{font-size:24px;font-weight:800}
+.proj p{color:var(--mute);margin:0}
+.proj ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.proj .tags{margin-top:auto;padding-top:6px}
+.plinks{display:flex;flex-wrap:wrap;gap:8px}
+.plinks a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--card);transition:background .2s}
+.plinks a:hover{background:var(--blue)!important;color:var(--ink)!important}
+.tbd{margin-top:22px;color:var(--mute);font-size:15px}
+</style>
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2 class="rv">Things I've built</h2>
+    <p class="lede rv">Applied AI projects across retrieval, vision and classical ML.</p>
+
+    <article class="pipe rv">
+      <div>
+        <span class="badge">Featured · Deployed</span>
+        <h3>AI Resume Analyzer</h3>
+        <p>Upload a resume and a job description; the system extracts and chunks the text, embeds it, runs vector similarity search in Qdrant and asks an LLM on Groq for insights and a job-relevance analysis. FastAPI backend, React frontend, joined through REST APIs.</p>
+        <div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">Qdrant</span><span class="tag">Groq</span><span class="tag">React</span></div>
+        <div class="plinks" style="margin-top:18px">
+          <a href="https://ai-resume-analyzer-frontend-six-cyan.vercel.app/" style="background:var(--yel);color:var(--bg)">Live demo ↗</a>
+          <a href="https://github.com/Ishh0812/ai-resume-analyzer-backend">Backend code ↗</a>
+          <a href="https://github.com/Ishh0812/ai-resume-analyzer-frontend">Frontend code ↗</a>
+        </div>
+      </div>
+      <div class="steps" id="steps" aria-label="RAG pipeline of the resume analyzer"></div>
+    </article>
+
+    <div class="grid" id="grid"></div>
+    <p class="tbd">More projects are on <a href="https://github.com/Ishh0812">GitHub</a>.</p>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--yel);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+@media(max-width:800px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact h2{font-size:clamp(40px,6vw,76px);font-weight:900}
+.contact p{font-size:18px;margin:16px 0 0;max-width:52ch}
+.cl{display:grid;gap:10px}
+.cl a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 22px;border-radius:16px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;transition:transform .2s}
+.cl a:hover{transform:translateX(6px)}
+.cl a span{color:var(--mute);font-weight:500;overflow-wrap:anywhere;text-align:right}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something intelligent.</h2>
+      <p>I'm looking for AI Engineering internships and roles working on LLM applications, RAG and agents.</p>
+    </div>
+    <div class="cl">
+      <a href="mailto:ishakk1208@gmail.com">Email <span>ishakk1208@gmail.com</span></a>
+      <a href="https://github.com/Ishh0812">GitHub <span>github.com/Ishh0812</span></a>
+      <a href="Isha_Kanojiya_Resume.pdf" download target="_blank" rel="noopener">Resume <span>Download PDF ↓</span></a>
+    </div>
+  </div>
+</section>
+<footer><span>© 2026 Isha Kanojiya</span><span>Mumbai, India</span></footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* skills */
+const skills=[
+ ['AI / ML','--yel',['Machine Learning','Generative AI','LLMs','RAG','Embeddings','Semantic Search','Information Retrieval']],
+ ['AI backend','--teal',['FastAPI','REST APIs','Groq API','Gemini API','API Integration','Qdrant']],
+ ['Languages & libraries','--blue',['Python','SQL','scikit-learn','PyPDF2','Tavily','SerpAPI']],
+ ['Frontend & tools','--red',['React','JavaScript','HTML','CSS','Git','GitHub','VS Code']]
+];
+document.getElementById('skills').innerHTML=skills.map(([t,c,l])=>`<div class="sk" style="--c:var(${c})"><h3><i></i>${esc(t)}</h3><div class="chips">${l.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+/* experience */
+const jobs=[
+ {t:'AI Agent & Automation Intern',co:'ChemStride',when:'Aug – Oct 2026',pts:['Built an AI-powered sales research agent that discovers and researches potential B2B customers.','Automated company discovery, website research and contact extraction with Python, Tavily and SerpAPI.','Integrated Groq and Gemini APIs to write personalised outreach emails and export researched leads to Excel.','Developed a CRM system for customer inquiries and order data, supporting structured storage and workflow automation.'],tags:['Python','AI agents','Groq','Gemini','Tavily','SerpAPI']},
+ {t:'Data Analytics Intern',co:'Om Sai Steel and Engineering Co.',when:'Apr – Jun 2026',pts:['Handled data analysis and preprocessing with Python and SQL.','Cleaned data and ran exploratory analysis to draw insights from business data.','Supported data-driven reporting on structured datasets.'],tags:['Python','SQL','EDA','Data cleaning']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job rv"><div><h3>${esc(j.t)}</h3><div class="co">${esc(j.co)}</div></div><div class="when">${esc(j.when)}</div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="tags">${j.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></article>`).join('');
+
+/* RAG pipeline animation */
+const steps=[['PDF','Resume + job description','Uploaded through the React UI'],['TXT','Extract','PyPDF2 pulls clean text'],['✂','Chunk','Split into overlapping passages'],['VEC','Embed','Each chunk becomes a vector'],['DB','Qdrant search','Nearest chunks by similarity'],['LLM','Groq generates','Insights and job-relevance score']];
+const stepsEl=document.getElementById('steps');
+stepsEl.innerHTML=steps.map(([i,b,s])=>`<div class="step"><span class="ic">${esc(i)}</span><div><b>${esc(b)}</b><small>${esc(s)}</small></div></div>`).join('');
+const stepNodes=[...stepsEl.children];let si=0;
+const tick=()=>{stepNodes.forEach((n,k)=>n.classList.toggle('on',k===si));si=(si+1)%stepNodes.length};
+tick();if(!RM)setInterval(tick,1300);
+
+/* project cards with generated art */
+const arts={
+ agents:c=>{const ag=[[60,40],[60,110],[260,40],[260,110]];return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">${ag.map(([x,y],i)=>`<path id="dm${i}" d="M${x} ${y} L160 75" stroke="${c}" stroke-width="2" opacity=".5" stroke-dasharray="4 5"/><circle r="4" fill="#f7e463"><animateMotion dur="${1.6+i*.3}s" repeatCount="indefinite"${i%2?' keyPoints="1;0" keyTimes="0;1"':''}><mpath href="#dm${i}"/></animateMotion></circle>`).join('')}<rect x="130" y="45" width="60" height="60" rx="14" fill="${c}"/><g fill="#0b1433"><rect x="143" y="80" width="7" height="14" rx="2"/><rect x="156" y="68" width="7" height="26" rx="2"/><rect x="169" y="58" width="7" height="36" rx="2"/></g>${ag.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="16" fill="#14204d" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="${['#e8452c','#4fc1c6','#eef1ff','#3b4fd8'][i]}"/>`).join('')}</svg>`},
+ ocr:c=>`<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><rect x="70" y="30" width="180" height="70" rx="10" fill="${c}" opacity=".9"/><rect x="155" y="100" width="10" height="50" fill="${c}" opacity=".6"/><g fill="#0b1433"><rect x="90" y="50" width="60" height="10" rx="3"/><rect x="160" y="50" width="70" height="10" rx="3"/><rect x="90" y="70" width="110" height="10" rx="3"/></g><rect x="62" y="22" width="196" height="86" rx="14" fill="none" stroke="#f7e463" stroke-width="3" stroke-dasharray="14 10"><animate attributeName="stroke-dashoffset" from="0" to="-48" dur="1.6s" repeatCount="indefinite"/></rect><line x1="62" x2="258" y1="40" y2="40" stroke="#f7e463" stroke-width="2"><animate attributeName="y1" values="28;102;28" dur="3s" repeatCount="indefinite"/><animate attributeName="y2" values="28;102;28" dur="3s" repeatCount="indefinite"/></line></svg>`,
+ leaf:c=>`<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><g transform="translate(160 78)"><path d="M0 -55 C 50 -40 55 25 0 58 C -55 25 -50 -40 0 -55Z" fill="${c}"/><path d="M0 -50 L0 55" stroke="#0b1433" stroke-width="3"/>${[-30,-10,10,30].map(y=>`<path d="M0 ${y} L${22} ${y-14} M0 ${y} L-22 ${y-14}" stroke="#0b1433" stroke-width="2"/>`).join('')}<circle cx="18" cy="-8" r="8" fill="#e8452c"><animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/></circle><circle cx="-16" cy="22" r="6" fill="#e8452c"><animate attributeName="r" values="5;8;5" dur="2.4s" repeatCount="indefinite"/></circle></g>${[0,1,2].map(i=>`<rect x="${30+i*12}" y="${110-i*20}" width="8" height="${20+i*20}" rx="2" fill="#4fc1c6" opacity=".7"/><rect x="${258+i*12}" y="${70+i*20}" width="8" height="${60-i*20}" rx="2" fill="#4fc1c6" opacity=".7"/>`).join('')}</svg>`,
+ map:c=>`<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice"><path d="M20 120 C 80 40, 140 140, 200 60 S 290 50, 300 30" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur="1.2s" repeatCount="indefinite"/></path>${[[20,120],[110,92],[200,60],[300,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i==3?10:7}" fill="${i==3?'#e8452c':'#eef1ff'}"/>`).join('')}</svg>`
+};
+const projects=[
+ {t:'DataMind',sub:'Multi-agent data analytics using RAG · Major project',c:'--blue',art:'agents',badge:'In progress',d:'My final-year major project: a multi-agent system for data analytics, where specialised AI agents work together and use retrieval-augmented generation to answer questions about data.',pts:['Multiple AI agents coordinating on analytics tasks','RAG to ground the agents\' answers in the data','Currently being built'],tags:['Python','Multi-agent','RAG','LLMs','Data analytics']},
+ {t:'TranscribeLT',sub:'AI signboard language translator',c:'--teal',art:'ocr',d:'Point it at a photo of a signboard and it reads the text with OCR, translates it into another language and speaks it aloud, so signs in an unfamiliar script become accessible.',pts:['OCR text extraction from signboard images','Multilingual translation and text-to-speech','Interactive interface for processing images and showing results'],tags:['Python','OCR','Machine Learning','JavaScript']},
+ {t:'RogSuchak',sub:'Plant disease detection',c:'--yel',art:'leaf',d:'A machine learning system that looks at crop images and predicts which plant disease, if any, is present.',pts:['Random Forest classifier for disease prediction','Image preprocessing pipeline before classification','Classifies images into plant disease categories'],tags:['Python','scikit-learn','Random Forest','Image processing']},
+ {t:'Wanderly',sub:'Travel discovery web app',c:'--red',art:'map',d:'A TypeScript web app for discovering places to travel, pinned on my GitHub.',pts:[],tags:['TypeScript','Web app'],link:'https://github.com/Ishh0812/wanderly-travel-discover'}
+];
+document.getElementById('grid').innerHTML=projects.map(p=>{const col=getComputedStyle(document.documentElement).getPropertyValue(p.c).trim();return `<article class="proj rv" style="--c:var(${p.c})"><div class="art">${arts[p.art](col)}</div><h3>${esc(p.t)}${p.badge?` <span class="badge" style="vertical-align:middle;margin:0 0 0 6px">${esc(p.badge)}</span>`:''}</h3><p style="color:var(--ink);font-weight:500">${esc(p.sub)}</p><p>${esc(p.d)}</p>${p.pts.length?`<ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="tags">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>${p.link?`<div class="plinks"><a href="${esc(p.link)}">View code ↗</a></div>`:''}</article>`}).join('');
+
+/* card tilt + glow */
+if(!RM&&matchMedia('(hover:hover)').matches){
+ document.querySelectorAll('.proj').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');el.style.transform=`perspective(900px) rotateX(${(.5-y)*6}deg) rotateY(${(x-.5)*8}deg) translateY(-4px)`});
+  el.addEventListener('pointerleave',()=>{el.style.transform=''});
+ });
+}
+
+/* reveal on scroll, with a safety net so nothing stays hidden */
+const rvs=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window&&!RM){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+ rvs.forEach(r=>io.observe(r));
+ setTimeout(()=>rvs.forEach(r=>r.classList.add('in')),4000);
+}else rvs.forEach(r=>r.classList.add('in'));
+
+/* resume download: inside the Claude viewer use its downloads feature; elsewhere the plain link works */
+const resLinks=document.querySelectorAll('a[href="Isha_Kanojiya_Resume.pdf"]');
+let dl=null;
+if(window.claude?.use){window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}
+resLinks.forEach(a=>a.addEventListener('click',async e=>{
+ if(!dl)return;
+ e.preventDefault();
+ try{const r=await fetch('Isha_Kanojiya_Resume.pdf');const b=await r.blob();await dl.save({filename:'Isha_Kanojiya_Resume.pdf',data:b})}catch(err){}
+}));
+
+/* nav background */
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* typed roles */
+const roles=['LLM-powered applications','RAG pipelines','AI agents that do research','semantic search with vectors','end-to-end ML projects'];
+const typed=document.getElementById('typed');
+if(!RM){let r=0,i=roles[0].length,del=true;
+ const step=()=>{const w=roles[r];if(del){i--;if(i<=0){del=false;r=(r+1)%roles.length}}else{i++;if(i>=roles[r].length){del=true;typed.textContent=roles[r];return setTimeout(step,1800)}}typed.textContent=roles[r].slice(0,Math.max(i,0));setTimeout(step,del?35:70)};
+ setTimeout(step,2200);}
+
+/* embedding field */
+const cv=document.getElementById('field'),ctx=cv.getContext('2d');
+const labels=['LLMs','RAG','Embeddings','Qdrant','FastAPI','Agents','OCR','Vision','scikit-learn','SQL','Python','React','Groq','Semantic search','Random Forest','Gemini'];
+const COLS=['#3b4fd8','#4fc1c6','#f7e463','#4fc1c6','#3b4fd8'];
+let W=0,H=0,pts=[],seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const q={x:0,y:0,tx:0,ty:0,user:false};
+const build=()=>{
+ const dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ seed=7;pts=[];const n=Math.round(Math.min(150,W*H/9000));
+ const centers=[[.62,.3],[.82,.55],[.55,.62],[.88,.2],[.3,.25]];
+ for(let k=0;k<n;k++){const c=centers[k%centers.length],a=rnd()*6.283,r=Math.sqrt(rnd())*Math.min(W,H)*.2;
+  pts.push({x:c[0]*W+Math.cos(a)*r,y:c[1]*H+Math.sin(a)*r,vx:(rnd()-.5)*.25,vy:(rnd()-.5)*.25,s:1.5+rnd()*2.2,col:COLS[k%COLS.length],lab:k<labels.length?labels[k]:null,ph:rnd()*6.283})}
+ if(!q.user){q.x=q.tx=W*.7;q.y=q.ty=H*.42}
+};
+const ro=new ResizeObserver(()=>{build();if(RM)frame(0)});ro.observe(cv);
+const hero=cv.parentElement;
+hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();q.tx=e.clientX-r.left;q.ty=e.clientY-r.top;q.user=true});
+hero.addEventListener('pointerleave',()=>{q.user=false});
+let t0=0;
+const frame=t=>{
+ ctx.clearRect(0,0,W,H);
+ if(!q.user){q.tx=W*(.68+.16*Math.cos(t/4200));q.ty=H*(.42+.18*Math.sin(t/3100))}
+ q.x+=(q.tx-q.x)*.08;q.y+=(q.ty-q.y)*.08;
+ for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+ ctx.strokeStyle='rgba(79,193,198,.08)';ctx.lineWidth=1;
+ for(let a=0;a<pts.length;a++)for(let b=a+1;b<pts.length;b++){const dx=pts[a].x-pts[b].x,dy=pts[a].y-pts[b].y;if(dx*dx+dy*dy<4200){ctx.beginPath();ctx.moveTo(pts[a].x,pts[a].y);ctx.lineTo(pts[b].x,pts[b].y);ctx.stroke()}}
+ const near=pts.map(p=>[(p.x-q.x)**2+(p.y-q.y)**2,p]).sort((a,b)=>a[0]-b[0]).slice(0,6);
+ near.forEach(([d,p],i)=>{const g=ctx.createLinearGradient(q.x,q.y,p.x,p.y);g.addColorStop(0,'rgba(232,69,44,.9)');g.addColorStop(1,'rgba(247,228,99,.5)');ctx.strokeStyle=g;ctx.lineWidth=2-i*.2;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(p.x,p.y);ctx.stroke()});
+ const hot=new Set(near.map(n=>n[1]));
+ for(const p of pts){const on=hot.has(p),r=p.s+(on?2.5:0)+Math.sin(t/700+p.ph)*.5;ctx.fillStyle=on?'#f7e463':p.col;ctx.globalAlpha=on?1:.75;ctx.beginPath();ctx.arc(p.x,p.y,r,0,6.283);ctx.fill();
+  if(p.lab&&W>520){ctx.globalAlpha=on?1:.55;ctx.fillStyle='#eef1ff';ctx.font=`${on?600:500} 13px "Red Hat Text",sans-serif`;ctx.fillText(p.lab,p.x+8,p.y-6)}}
+ ctx.globalAlpha=1;
+ const pulse=(t/1000)%1.6/1.6;ctx.strokeStyle=`rgba(232,69,44,${1-pulse})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(q.x,q.y,8+pulse*30,0,6.283);ctx.stroke();
+ ctx.fillStyle='#e8452c';ctx.beginPath();ctx.arc(q.x,q.y,7,0,6.283);ctx.fill();
+ if(!RM)requestAnimationFrame(frame);
+};
+build();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
