@@ -116,7 +116,7 @@ nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filte
       <p class="lede">I'm a Computer Engineering student focused on AI and machine learning. I like building the whole path of an AI application: pulling text out of messy documents, chunking and embedding it, storing it in a vector database, retrieving what matters and handing it to an LLM that gives a useful answer.</p>
       <p class="lede">Right now I'm heading towards AI Engineering and Generative AI, with a strong base in Python, SQL, machine learning and software development.</p>
       <div class="facts">
-        <div class="fact"><b>2 internships</b><span>AI agents and data analytics</span></div>
+        <div class="fact"><b>3 internships</b><span>AI agents, automation and data analytics</span></div>
         <div class="fact"><b>Top 3</b><span>Oscillation, AI agents industrial project</span></div>
         <div class="fact"><b>Top 30</b><span>TCS National Hackathon finalist</span></div>
         <div class="fact"><b>B.E. 2023 –</b><span>Vidyavardhini's College of Engineering and Technology</span></div>
@@ -283,6 +283,7 @@ document.getElementById('skills').innerHTML=skills.map(([t,c,l])=>`<div class="s
 
 /* experience */
 const jobs=[
+ {t:'AI Associate Intern – Systems & Automation',co:'Healing Pharma India Pvt. Ltd. · Borivali, Mumbai',when:'Dec 2026 – Present',pts:['Automate day-to-day work for the accounts department, turning manual Excel and ERP (Marg, Interact) routines into tools the team runs without me.','Built a role-based task tracking web app to replace the team\'s Excel Work Status Report, with logins by role and daily pending-task emails.','Set up scheduled emails with Google Apps Script that send the team lead\'s monthly Excel reports to departments on fixed dates, with no PC needed.','Wrote Python tools that turn Marg and Shopify exports into ready reports, such as a GST sales register, supplier outstanding and division-wise expenses, and that pull invoice PDFs into Excel.'],tags:['Python','Automation','Google Apps Script','Excel','Marg ERP','Web app']},
  {t:'AI Agent & Automation Intern',co:'ChemStride',when:'Aug – Oct 2026',pts:['Built an AI-powered sales research agent that discovers and researches potential B2B customers.','Automated company discovery, website research and contact extraction with Python, Tavily and SerpAPI.','Integrated Groq and Gemini APIs to write personalised outreach emails and export researched leads to Excel.','Developed a CRM system for customer inquiries and order data, supporting structured storage and workflow automation.'],tags:['Python','AI agents','Groq','Gemini','Tavily','SerpAPI']},
  {t:'Data Analytics Intern',co:'Om Sai Steel and Engineering Co.',when:'Apr – Jun 2026',pts:['Handled data analysis and preprocessing with Python and SQL.','Cleaned data and ran exploratory analysis to draw insights from business data.','Supported data-driven reporting on structured datasets.'],tags:['Python','SQL','EDA','Data cleaning']}
 ];
